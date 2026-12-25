@@ -1,0 +1,27 @@
+# Render Blueprint - deploys the API (Express + Socket.IO). Frontend goes to Vercel (see docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: worksphere-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: Asia/Kolkata
+      - key: MONGO_URI        # paste your MongoDB Atlas connection string in the Render dashboard
+        sync: false
+      - key: CLIENT_URL       # your Vercel URL(s), comma separated, e.g. https://worksphere.vercel.app
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: AUTO_SEED
+        value: "true"
+      - key: DEMO_MODE
+        value: "true"

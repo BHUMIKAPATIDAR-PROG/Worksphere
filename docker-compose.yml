@@ -1,0 +1,19 @@
+# docker compose up --build   ->  http://localhost:5000  (API + frontend + MongoDB, demo data auto-seeded)
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: [mongo]
+    ports: ["5000:5000"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/worksphere
+      JWT_SECRET: change-me-in-real-deployments-use-a-long-random-string
+      CLIENT_URL: http://localhost:5000
+      AUTO_SEED: "true"
+      DEMO_MODE: "true"
+volumes:
+  mongo-data:
