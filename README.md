@@ -22,7 +22,7 @@ Also included: company **verification** badge and public **reviews**, a **help d
 - **Real workflows** - employee moves a task to *Review*, manager *approves* it; leave with balance + overlap checks and approval; timesheet and expense approvals; check-in/out with late/half-day rules.
 - **Real-time** - Socket.IO chat (company, project and direct rooms, typing, online presence) and live notifications.
 - **Numbers are never hard-coded** - dashboards, project progress, performance score and analytics are calculated from database records.
-- **Demo mode + live registration** - 3 pre-seeded companies (70 employees, 167 tasks, attendance, leaves, ...), role-based one-click demo login, idempotent seeding and a one-click demo reset; anyone can also register a real company.
+- **Demo mode + live registration** - 3 pre-seeded companies (70 employees, 167 tasks, attendance, leaves, ...), role-based one-click demo login (turned off on the live demo), idempotent seeding and a one-click demo reset; anyone can also register a real company.
 - **Clickable dashboard cards** - each number opens the real records behind it (employees with department and mobile number, active projects with topic, technologies and work scope, tasks, meetings, attendance, approvals).
 - Responsive UI with light/dark theme, global search, pagination, filters, modals, loading/empty/error states.
 
@@ -37,7 +37,7 @@ npm run dev:client                       # app on http://localhost:5173
 Or everything in Docker: `docker compose up --build` -> http://localhost:5000
 
 ## Demo logins
-Open the login page, pick a company and a role, press **Enter** - or sign in manually. Password for the company demo accounts below: `Demo@12345`
+On the login page, open **Sign in**, choose a company and a position, then enter the matching email. One-click demo login works only when `DEMO_MODE=true`. Password for the company demo accounts below: `Demo@12345`
 
 | Company | Admin | Project Manager | Employee |
 |---|---|---|---|
